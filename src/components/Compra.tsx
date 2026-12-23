@@ -79,27 +79,3 @@ export function Carrinho() {
     </dialog>
   );
 }
-
-/** Tela de entrada: o contador acompanha o carregamento real da mata, das fontes e da lata. */
-export function Entrada({ step, onDone }: { step: number; onDone(): void }) {
-  const [n, setN] = useState(0);
-  const [gone, setGone] = useState(false);
-  const target = [12, 45, 70, 100][step];
-  useEffect(() => {
-    if (n >= target) return;
-    const t = setTimeout(() => setN((v) => Math.min(target, v + 3)), 16);
-    return () => clearTimeout(t);
-  }, [n, target]);
-  useEffect(() => {
-    if (n < 100) return;
-    onDone();
-    const t = setTimeout(() => setGone(true), 1000);
-    return () => clearTimeout(t);
-  }, [n, onDone]);
-  if (gone) return null;
-  return (
-    <div className="entrada" data-out={n >= 100} role="status">
-      <p>Gelando<br />{n}%</p>
-    </div>
-  );
-}

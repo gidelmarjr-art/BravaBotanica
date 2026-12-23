@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { Carrinho, CompraRapida, Entrada } from "./components/Compra";
+import { Carrinho, CompraRapida } from "./components/Compra";
+import { Entrada } from "./components/Entrada";
 import { Header } from "./components/Header";
 import { Loja } from "./components/Loja";
 import { Palco } from "./components/Palco";
