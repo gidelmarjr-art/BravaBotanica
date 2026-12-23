@@ -70,7 +70,8 @@ export function Entrada({ step, onDone }: { step: number; onDone(): void }) {
       onDone();
       const nome = um(".entrada-nome");
       const de = nome.getBoundingClientRect();
-      const ate = document.querySelector(".header-logo")!.getBoundingClientRect();
+      const logo = document.querySelector(".header-logo")!;
+      const ate = logo.getBoundingClientRect();
       um(".entrada-conta").style.visibility = "hidden";
       um(".entrada-troca").style.overflow = "visible";
       selos.forEach((s, i) => anima(s, [{ transform: `${lugar(i)} rotate(${SELOS[i][3] * 1.8}deg)`, opacity: 1 }, { transform: `${lugar(i, 2.3)} rotate(${SELOS[i][3] * 9}deg)`, opacity: 1 }], { duration: 700, delay: i * 25, easing: VOA }));
@@ -78,7 +79,7 @@ export function Entrada({ step, onDone }: { step: number; onDone(): void }) {
       anima(um(".entrada-fundo"), [{ transform: "none" }, { transform: "translateY(-100%)" }], { duration: 950, easing: VOA });
       anima(nome, [{ transform: "none", color: "#fff6df" }, {
         transform: `translate(${ate.left + ate.width / 2 - de.left - de.width / 2}px, ${ate.top + ate.height / 2 - de.top - de.height / 2}px) scale(${ate.width / de.width})`,
-        color: "#ffffff",
+        color: getComputedStyle(logo).color,
       }], { duration: 950, easing: VOA }).finished.then(fim, () => {});
     };
 

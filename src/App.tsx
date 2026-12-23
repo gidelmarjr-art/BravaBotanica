@@ -5,16 +5,16 @@ import { Header } from "./components/Header";
 import { Loja } from "./components/Loja";
 import { Palco } from "./components/Palco";
 import { Avaliacoes, Duvidas, Formula, Manifesto, Rodape } from "./components/Secoes";
-import { flavorById, type FlavorId } from "./data";
+import type { FlavorId } from "./data";
 import { CartProvider } from "./lib/cart";
-import { usePageState } from "./lib/hooks";
+import { useQuickBuy } from "./lib/hooks";
 
 export function App() {
   const [flavor, setFlavor] = useState<FlavorId>("verde");
   const [step, setStep] = useState(0);
   const [ready, setReady] = useState(false);
   const done = useCallback(() => setReady(true), []);
-  const { tone, floating } = usePageState(flavorById(flavor).ink);
+  const quick = useQuickBuy();
   // Quem chega da página de sabores por um link como /#loja: a seção só existe depois que o React monta.
   useEffect(() => {
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
@@ -22,7 +22,7 @@ export function App() {
   return (
     <CartProvider>
       <Entrada step={step} onDone={done} />
-      <Header tone={tone} />
+      <Header />
       <main>
         <Palco flavor={flavor} onFlavor={setFlavor} onProgress={setStep} ready={ready} />
         <div className="layers">
@@ -34,7 +34,7 @@ export function App() {
           <Rodape />
         </div>
       </main>
-      <CompraRapida show={floating} flavor={flavor} />
+      <CompraRapida show={quick} flavor={flavor} />
       <Carrinho />
     </CartProvider>
   );

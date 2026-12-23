@@ -35,16 +35,22 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1; letter
   .btn-light:hover { background: #fff; }
 }
 
-/* Cabeçalho */
-.header { position: fixed; inset: 0 0 auto; z-index: 40; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 64px; padding: 0 var(--m); font-size: 15px; pointer-events: none; transition: color 0.25s; }
+/* Cabeçalho: transparente no topo, branco ao rolar */
+.header { position: fixed; inset: 0 0 auto; z-index: 40; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; height: 68px; padding: 0 var(--m); font-size: 16px; transition: color 0.3s; }
+.header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #fff; box-shadow: 0 1px 0 rgb(12 42 26 / 0.1); opacity: 0; transition: opacity 0.3s; }
+.header[data-solid="true"]::before { opacity: 1; }
 .header[data-tone="light"] { color: #fff; }
 .header[data-tone="dark"] { color: var(--black); }
-.header nav, .header-actions { display: flex; gap: 26px; }
+.header nav, .header-actions { display: flex; align-items: center; gap: clamp(16px, 1.9vw, 30px); white-space: nowrap; }
 .header-actions { justify-content: flex-end; }
-.header a, .header button { pointer-events: auto; padding: 10px 0; }
-.header nav a, .header-actions > * { background: linear-gradient(currentColor, currentColor) 0 calc(100% - 9px) / 0 1px no-repeat; transition: background-size 0.35s var(--out); }
-@media (hover: hover) { .header nav a:hover, .header-actions > *:hover { background-size: 100% 1px; } }
-.header-logo { font: 400 23px/1 var(--serif); letter-spacing: -0.01em; }
+.header a, .header button { padding: 10px 0; }
+.header nav a, .header-conta, .header-actions button { background: linear-gradient(currentColor, currentColor) 0 calc(100% - 9px) / 0 1px no-repeat; transition: background-size 0.35s var(--out); }
+@media (hover: hover) { .header nav a:hover, .header-conta:hover, .header-actions button:hover { background-size: 100% 1px; } }
+.header-logo { justify-self: start; font: 400 26px/1 var(--serif); letter-spacing: -0.01em; white-space: nowrap; }
+.header .header-destaque { min-height: 44px; padding: 0 20px; background: #f6d63c; color: var(--black); font-weight: 600; }
+.header[data-solid="false"][data-tone="dark"] .header-destaque { background: var(--black); color: #fff; }
+@media (hover: hover) { .header .header-destaque:hover { background: var(--forest); color: #fff; } }
+.header-destaque .curto { display: none; }
 
 /* Palco: hero + sabores */
 .palco { position: relative; height: 400vh; }
@@ -141,8 +147,6 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1; letter
 
 /* Página de sabores */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.header[data-solid] { background: var(--white); }
-.header nav a[aria-current] { background-size: 100% 1px; }
 .explorar { position: relative; display: grid; grid-template-rows: 1fr auto auto; align-content: space-between; gap: 24px; min-height: max(100svh, 680px); padding: 92px var(--m) 24px; overflow: hidden; color: var(--ink); }
 .explorar-cor, .explorar-giro { position: absolute; inset: 0; }
 .explorar-giro { left: 46%; bottom: 120px; touch-action: pan-y; cursor: grab; }
@@ -317,14 +321,20 @@ html[data-entrada] .header-logo { visibility: hidden; }
 .entrada-aviso { font-size: clamp(18px, 1.5vw, 22px); }
 .entrada-selo { --lado: min(16svh, 25vw); position: absolute; top: calc(50% - var(--lado) / 2); left: calc(50% - var(--lado) / 2); width: var(--lado); opacity: 0; will-change: transform; }
 
+@media (max-width: 1500px) {
+  .header-conta { display: none; }
+}
 @media (max-width: 1100px) {
   .cards { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
   .specs { max-width: none; }
   .mais-sabores { grid-template-columns: 1fr; }
 }
 @media (max-width: 820px) {
-  .wide { display: none; }
-  .header-logo { font-size: 21px; }
+  .header { grid-template-columns: 1fr auto; height: 64px; }
+  .header nav, .header-destaque .longo { display: none; }
+  .header-destaque .curto { display: inline; }
+  .header-logo { font-size: 23px; }
+  .header .header-destaque { padding: 0 16px; }
   .hero-mark { inset: 11svh var(--m) auto; font-size: min(29vw, 24svh); line-height: 0.86; }
   .hero-foot { flex-direction: column; align-items: stretch; gap: 14px; padding: 60px var(--m) var(--m); inset: auto 0 0; background: linear-gradient(to top, rgb(5 16 10 / 0.9) 55%, rgb(5 16 10 / 0)); }
   .hero-foot p { font-size: 18px; max-width: none; }

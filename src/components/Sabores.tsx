@@ -14,9 +14,6 @@ const fromHash = () => FLAVORS.find((f) => f.id === location.hash.slice(1))?.id;
 /** Página só dos sabores: a lata em 3D com os onze rótulos e, abaixo, a prateleira completa. */
 export function PaginaSabores() {
   const [flavor, setFlavor] = useState<FlavorId>(() => fromHash() ?? "verde");
-  const [tone, setTone] = useState<"light" | "dark">("light");
-  const [solid, setSolid] = useState(false);
-  const ink = flavorById(flavor).ink;
 
   useEffect(() => {
     const onHash = () => {
@@ -27,25 +24,6 @@ export function PaginaSabores() {
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
-  useEffect(() => {
-    let queued = 0;
-    const read = () => {
-      queued = 0;
-      const passed = (id: string) => document.getElementById(id)!.getBoundingClientRect().top <= 34;
-      setSolid(passed("prateleira") && !passed("rodape"));
-      setTone(passed("rodape") ? "light" : passed("prateleira") ? "dark" : ink === "#ffffff" ? "light" : "dark");
-    };
-    const on = () => (queued ||= requestAnimationFrame(read));
-    read();
-    window.addEventListener("scroll", on, { passive: true });
-    window.addEventListener("resize", on);
-    return () => {
-      cancelAnimationFrame(queued);
-      window.removeEventListener("scroll", on);
-      window.removeEventListener("resize", on);
-    };
-  }, [ink]);
-
   const pick = (id: FlavorId) => {
     setFlavor(id);
     history.replaceState(null, "", `#${id}`);
@@ -53,7 +31,7 @@ export function PaginaSabores() {
 
   return (
     <CartProvider>
-      <Header tone={tone} page="sabores" solid={solid} />
+      <Header ink={flavorById(flavor).ink === "#ffffff" ? "light" : "dark"} page="sabores" />
       <main>
         <h1 className="sr-only">Os 11 sabores da Brava Botânic</h1>
         <Explorar flavor={flavor} onFlavor={pick} />

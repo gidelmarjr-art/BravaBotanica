@@ -39,7 +39,6 @@ export function Palco({ flavor, onFlavor, onProgress, ready }: Props) {
       const rise = clamp((p - 0.04) / 0.74);
       el.style.setProperty("--rise", String(rise));
       el.style.setProperty("--fade", String(clamp((p - 0.03) / 0.3)));
-      el.dataset.covered = rise > 0.95 ? "1" : "0";
       setInFlavors(p > 0.62);
     };
     const onScroll = () => (queued ||= requestAnimationFrame(read));
@@ -100,7 +99,7 @@ export function Palco({ flavor, onFlavor, onProgress, ready }: Props) {
   };
 
   return (
-    <div className="palco" id="palco" ref={wrap} data-covered="0">
+    <div className="palco" id="palco" ref={wrap}>
       <span className="anchor" id="topo" />
       <span className="anchor anchor-sabores" id="sabores" />
       <div className="palco-stage" style={{ "--ink": f.ink } as React.CSSProperties}>

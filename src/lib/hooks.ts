@@ -35,30 +35,28 @@ export function useStickyTop<T extends HTMLElement>() {
   return ref;
 }
 
-/** Tema do cabeçalho e janela em que o card flutuante aparece, a partir das âncoras das seções. */
-export function usePageState(panelInk: string) {
-  const [tone, setTone] = useState<"light" | "dark">("light");
-  const [floating, setFloating] = useState(false);
+/** true assim que a página sai do topo. */
+export function useScrolled() {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const read = () => setScrolled(window.scrollY > 8);
+    read();
+    window.addEventListener("scroll", read, { passive: true });
+    return () => window.removeEventListener("scroll", read);
+  }, []);
+  return scrolled;
+}
+
+/** Trecho da página inicial em que o card de compra rápida aparece, a partir das âncoras das seções. */
+export function useQuickBuy() {
+  const [show, setShow] = useState(false);
   useEffect(() => {
     let queued = 0;
     const read = () => {
       queued = 0;
       const top = (id: string) => document.getElementById(id)!.getBoundingClientRect().top;
-      const line = 34;
       const vh = window.innerHeight;
-      const order: [string, "light" | "dark"][] = [
-        ["loja", "dark"],
-        ["formula", "light"],
-        ["manifesto", "dark"],
-        ["avaliacoes", "light"],
-        ["duvidas", "dark"],
-        ["rodape", "light"],
-      ];
-      let next: "light" | "dark" = "light";
-      if (document.getElementById("palco")!.dataset.covered === "1" && panelInk !== "#ffffff") next = "dark";
-      for (const [id, t] of order) if (top(id) <= line) next = t;
-      setTone(next);
-      setFloating(top("manifesto") < vh * 0.45 && top("duvidas") > vh * 0.55);
+      setShow(top("manifesto") < vh * 0.45 && top("duvidas") > vh * 0.55);
     };
     const on = () => (queued ||= requestAnimationFrame(read));
     read();
@@ -69,6 +67,6 @@ export function usePageState(panelInk: string) {
       window.removeEventListener("scroll", on);
       window.removeEventListener("resize", on);
     };
-  }, [panelInk]);
-  return { tone, floating };
+  }, []);
+  return show;
 }
