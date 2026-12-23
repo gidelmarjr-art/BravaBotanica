@@ -1,6 +1,7 @@
 /** Todo o conteúdo editável do site fica aqui: sabores, preços, textos e links. */
 
-export type FlavorId = "verde" | "ambar" | "hibisco";
+export type FlavorId = "verde" | "ambar" | "hibisco" | "tangerina" | "maracuja" | "melancia" | "pitanga" | "jabuticaba" | "mate" | "cunha" | "coco";
+export type Family = "citrico" | "frutado" | "picante" | "ervas";
 export type Pack = 6 | 12;
 
 export interface Flavor {
@@ -19,7 +20,20 @@ export interface Flavor {
   can: string;
   canDeep: string;
   accent: string;
+  /** Cor do texto impresso, para latas claras. Sem ela, o texto é creme. */
+  print?: string;
+  family: Family;
+  /** Comida que combina, mostrada na página de sabores. */
+  pair: string;
 }
+
+/** Filtros da página de sabores. */
+export const FAMILIES: { id: Family; name: string }[] = [
+  { id: "citrico", name: "Cítricos" },
+  { id: "frutado", name: "Frutados" },
+  { id: "picante", name: "Picantes" },
+  { id: "ervas", name: "Ervas e flores" },
+];
 
 // AMOSTRA: açúcar e calorias precisam ser trocados pelos valores do laudo nutricional.
 export const FLAVORS: Flavor[] = [
@@ -37,6 +51,8 @@ export const FLAVORS: Flavor[] = [
     can: "#0d6a38",
     canDeep: "#07401f",
     accent: "#f6d63c",
+    family: "citrico",
+    pair: "Peixe frito e ceviche",
   },
   {
     id: "ambar",
@@ -52,6 +68,8 @@ export const FLAVORS: Flavor[] = [
     can: "#cf6a0c",
     canDeep: "#8a3d02",
     accent: "#ffe08a",
+    family: "picante",
+    pair: "Hambúrguer e comida apimentada",
   },
   {
     id: "hibisco",
@@ -67,8 +85,152 @@ export const FLAVORS: Flavor[] = [
     can: "#64175c",
     canDeep: "#3a0a38",
     accent: "#ff7d9c",
+    family: "ervas",
+    pair: "Queijos e carne de porco",
+  },
+  {
+    id: "tangerina",
+    name: "Laranja Tangerina",
+    label: "Tangerina e alecrim",
+    headline: ["Laranja", "na lata"],
+    note: "Cítrico, solar e perfumado",
+    botanicals: "Tangerina, alecrim",
+    sugar: "10 g",
+    kcal: "42 kcal",
+    panel: "#ee6b1c",
+    ink: "#1c0d02",
+    can: "#d24c08",
+    canDeep: "#852a02",
+    accent: "#ff9d2e",
+    family: "citrico",
+    pair: "Frango assado e queijo coalho",
+  },
+  {
+    id: "maracuja",
+    name: "Amarelo Maracujá",
+    label: "Maracujá e manjericão",
+    headline: ["Amarelo", "sem sono"],
+    note: "Ácido, cheiroso e tropical",
+    botanicals: "Maracujá, manjericão",
+    sugar: "10 g",
+    kcal: "43 kcal",
+    panel: "#f2c51b",
+    ink: "#1c1503",
+    can: "#e3ab08",
+    canDeep: "#6b4700",
+    accent: "#ffd53d",
+    print: "#382500",
+    family: "frutado",
+    pair: "Peixe grelhado e moqueca",
+  },
+  {
+    id: "melancia",
+    name: "Rosa Melancia",
+    label: "Melancia e hortelã",
+    headline: ["Rosa", "de verão"],
+    note: "Leve, fresco e suculento",
+    botanicals: "Melancia, hortelã",
+    sugar: "8 g",
+    kcal: "35 kcal",
+    panel: "#f2788f",
+    ink: "#2a0610",
+    can: "#cf3159",
+    canDeep: "#760f30",
+    accent: "#ff7f97",
+    family: "frutado",
+    pair: "Salada com queijo feta",
+  },
+  {
+    id: "pitanga",
+    name: "Rubro Pitanga",
+    label: "Pitanga e pimenta-rosa",
+    headline: ["Rubro", "de quintal"],
+    note: "Frutado, com ardor no fim",
+    botanicals: "Pitanga, pimenta-rosa",
+    sugar: "9 g",
+    kcal: "39 kcal",
+    panel: "#bf1f2b",
+    ink: "#ffffff",
+    can: "#a3111e",
+    canDeep: "#58040f",
+    accent: "#ff6152",
+    family: "picante",
+    pair: "Linguiça na brasa e vinagrete",
+  },
+  {
+    id: "jabuticaba",
+    name: "Preto Jabuticaba",
+    label: "Jabuticaba e canela",
+    headline: ["Preto", "do pé"],
+    note: "Encorpado, escuro e quente",
+    botanicals: "Jabuticaba, canela",
+    sugar: "11 g",
+    kcal: "45 kcal",
+    panel: "#2a1636",
+    ink: "#ffffff",
+    can: "#2b1338",
+    canDeep: "#14061f",
+    accent: "#a87bdb",
+    family: "frutado",
+    pair: "Costela e chocolate amargo",
+  },
+  {
+    id: "mate",
+    name: "Oliva Mate",
+    label: "Erva-mate e limão siciliano",
+    headline: ["Oliva", "que acende"],
+    note: "Herbal, tostado e seco",
+    botanicals: "Erva-mate, limão siciliano",
+    sugar: "7 g",
+    kcal: "30 kcal",
+    panel: "#5f6d1f",
+    ink: "#ffffff",
+    can: "#4c5a17",
+    canDeep: "#262f08",
+    accent: "#e6cb52",
+    family: "ervas",
+    pair: "Pão de queijo e pastel",
+  },
+  {
+    id: "cunha",
+    name: "Azul Cunhã",
+    label: "Flor de cunhã e capim-limão",
+    headline: ["Azul", "sem truque"],
+    note: "Floral, limpo e delicado",
+    botanicals: "Flor de cunhã, capim-limão",
+    sugar: "8 g",
+    kcal: "33 kcal",
+    panel: "#2b3fae",
+    ink: "#ffffff",
+    can: "#2436a0",
+    canDeep: "#111a58",
+    accent: "#8b9dff",
+    family: "ervas",
+    pair: "Comida tailandesa e sushi",
+  },
+  {
+    id: "coco",
+    name: "Branco Coco",
+    label: "Coco e limão-taiti",
+    headline: ["Branco", "de praia"],
+    note: "Macio, leve e cítrico",
+    botanicals: "Coco, limão-taiti",
+    sugar: "9 g",
+    kcal: "40 kcal",
+    panel: "#e9dfca",
+    ink: "#24160c",
+    can: "#f1e8d4",
+    canDeep: "#4b2e1a",
+    accent: "#b57a45",
+    print: "#3a2314",
+    family: "frutado",
+    pair: "Camarão e tapioca",
   },
 ];
+
+/** Os três que aparecem na página inicial. Os demais ficam só em /sabores/. */
+export const CLASSICS = FLAVORS.slice(0, 3);
+export const flavorsUrl = (id?: FlavorId) => (id ? `/sabores/#${id}` : "/sabores/");
 
 export const flavorById = (id: FlavorId) => FLAVORS.find((f) => f.id === id)!;
 
@@ -100,13 +262,16 @@ export const PRODUCTS: Product[] = [
   {
     id: "degustacao",
     name: "Box Degustação",
-    detail: "Quatro latas de cada sabor",
+    detail: "Verde, Âmbar e Roxo, quatro de cada",
     image: "/img/box.webp",
     hover: "/img/hover-box.webp",
     badge: "Mais pedido",
     prices: { 12: 9490 },
   },
 ];
+
+/** Vitrine da página inicial: os clássicos e a caixa. */
+export const HOME_PRODUCTS = PRODUCTS.filter((p) => p.id === "degustacao" || CLASSICS.some((f) => f.id === p.id));
 
 export const priceOf = (p: Product, pack: Pack, monthly: boolean) => {
   const base = p.prices[pack] ?? 0;

@@ -10,7 +10,7 @@
 
 ## O projeto
 
-A Brava Botânic é uma marca de refrigerante feito com extrato natural, sem corante e sem conservante. O site apresenta a bebida e leva a pessoa até a compra, tudo em uma única página.
+A Brava Botânic é uma marca de refrigerante feito com extrato natural, sem corante e sem conservante. O site apresenta a bebida e leva a pessoa até a compra, em duas páginas: a inicial e a de sabores.
 
 A lata é a protagonista: ela aparece na abertura, atravessa a tela conforme a pessoa rola e muda de rótulo a cada sabor.
 
@@ -19,13 +19,24 @@ A lata é a protagonista: ela aparece na abertura, atravessa a tela conforme a p
 | **Verde Botânico** | Limão siciliano e hortelã | Cítrico, seco e refrescante |
 | **Âmbar Gengibre** | Gengibre fresco e casca de limão | Picante, quente e comprido |
 | **Roxo Hibisco** | Flor de hibisco e limão | Floral, ácido e vivo |
+| **Laranja Tangerina** | Tangerina e alecrim | Cítrico, solar e perfumado |
+| **Amarelo Maracujá** | Maracujá e manjericão | Ácido, cheiroso e tropical |
+| **Rosa Melancia** | Melancia e hortelã | Leve, fresco e suculento |
+| **Rubro Pitanga** | Pitanga e pimenta-rosa | Frutado, com ardor no fim |
+| **Preto Jabuticaba** | Jabuticaba e canela | Encorpado, escuro e quente |
+| **Oliva Mate** | Erva-mate e limão siciliano | Herbal, tostado e seco |
+| **Azul Cunhã** | Flor de cunhã e capim-limão | Floral, limpo e delicado |
+| **Branco Coco** | Coco e limão-taiti | Macio, leve e cítrico |
+
+A página inicial mostra os três primeiros. Os onze ficam na página de sabores, em `/sabores/`.
 
 ## O que dá para fazer
 
 | Recurso | Na prática |
 | --- | --- |
 | **Conhecer os sabores** | Trocar o sabor muda o rótulo da lata, os ingredientes em volta, a cor da tela e as informações. |
-| **Escolher como comprar** | Packs de 6 ou 12 latas, ou uma caixa com os três sabores. A compra pode ser única ou por assinatura mensal, com 15% de desconto. |
+| **Escolher como comprar** | Packs de 6 ou 12 latas, ou uma caixa com os três primeiros sabores. A compra pode ser única ou por assinatura mensal, com 15% de desconto. |
+| **Explorar os 11 sabores** | Uma página só para eles: girar cada lata em 3D, filtrar por tipo e ver com que comida combina. |
 | **Comprar pelo atalho** | Em parte da página, um cartão acompanha a rolagem com o sabor escolhido. |
 | **Usar o carrinho** | Mudar quantidades e ver o total. Os itens continuam lá depois de fechar o navegador. |
 | **Saber mais** | Ver a composição, ler avaliações e tirar dúvidas sobre entrega, conservação e assinatura. |
@@ -37,6 +48,10 @@ O site se adapta a celular, tablet e computador e reduz as animações para quem
 **Sabores:** cada um tem a sua cor, o seu rótulo e os seus ingredientes.
 
 ![Lata Verde Botânico em 3D sobre fundo verde, com limão, hortelã e gelo em volta](docs/imagens/sabores.webp)
+
+**Página de sabores:** os onze ficam na fila de selos, e a lata pode ser girada.
+
+![Página de sabores com a lata Rubro Pitanga em 3D e a fila com os onze selos](docs/imagens/pagina-sabores.webp)
 
 **Loja:** o preço muda conforme o pack e a forma de compra.
 
@@ -83,12 +98,14 @@ Depois, abra <http://localhost:5173> no navegador. Não é preciso configurar ch
 ```text
 src/
   data.ts       Sabores, preços, textos e links
-  App.tsx       Ordem das seções da página
+  App.tsx       Ordem das seções da página inicial
+  sabores.tsx   Entrada da página de sabores
   components/   Partes da interface
   scene/        Lata, rótulos, ingredientes e cena 3D
   lib/          Carrinho e comportamentos da rolagem
   render.ts     Gerador das imagens de produto
   styles.css    Visual do site
+sabores/        HTML da página de sabores
 public/img/     Imagens usadas na página
 docs/           Imagens deste documento
 render.html     Página de apoio do gerador de imagens
@@ -105,7 +122,7 @@ render.html     Página de apoio do gerador de imagens
 
 Sabores, preços, desconto da assinatura, avaliações, dúvidas e links ficam em [`src/data.ts`](src/data.ts). Os valores estão em centavos: `8990` significa R$ 89,90. Os trechos marcados com `AMOSTRA` são exemplos que precisam de confirmação.
 
-Ao mudar o rótulo ou a cor de uma lata, gere de novo as imagens de produto, porque as da loja são arquivos prontos. Com o site rodando, abra `/render.html` e use `await shot("pack-verde")` no console do navegador: o resultado é um PNG em texto (data URL), que deve ser convertido para WebP e salvo em `public/img/`. Os nomes são `pack-` ou `hover-` seguidos de `verde`, `ambar` ou `hibisco`.
+Ao mudar o rótulo ou a cor de uma lata, gere de novo as imagens de produto, porque as da loja são arquivos prontos. Com o site rodando, abra `/render.html` e use `await shot("pack-verde")` no console do navegador: o resultado é um PNG em texto (data URL), que deve ser convertido para WebP e salvo em `public/img/`. Os nomes são `pack-` ou `hover-` seguidos do `id` do sabor em `data.ts`, como `verde` ou `pitanga`.
 
 ## Antes de publicar
 

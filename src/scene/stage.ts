@@ -1,7 +1,7 @@
 import * as THREE from "three";
-import { FLAVORS, type FlavorId } from "../data";
+import { flavorById, type FlavorId } from "../data";
 import { CAN_HEIGHT, addLights, createCan, createStudio, type Can } from "./can";
-import { createPantry, type Kind } from "./ingredients";
+import { MIX, createPantry, type Kind } from "./ingredients";
 import { createDropletNormals, createLabel } from "./label";
 
 /** Altura visível, em unidades da cena, no plano da lata. */
@@ -66,11 +66,15 @@ const ring = (a: Kind, b: Kind): Spot[] => [
   { kind: "gota", x: -1.7, y: -3.1, z: 1.4, size: 0.1, rot: [0, 0, 0] },
 ];
 
-const FLAVOR_SPOTS: Record<FlavorId, Spot[]> = {
-  verde: ring("limao", "hortela"),
-  ambar: ring("gengibre", "limao"),
-  hibisco: ring("hibisco", "hortela"),
-};
+const TAU = Math.PI * 2;
+
+export interface StageOptions {
+  /** O primeiro já aparece na lata; os outros são preparados aos poucos. */
+  flavors: FlavorId[];
+  reduced: boolean;
+  /** true na página inicial, onde a lata sai do hero. false na página de sabores, onde ela já chega no lugar. */
+  hero: boolean;
+}
 
 interface Item extends Spot {
   obj: THREE.Object3D;
@@ -84,10 +88,16 @@ export class Stage {
   private scene = new THREE.Scene();
   private camera = new THREE.PerspectiveCamera(FOV, 1, 1, 80);
   private can: Can;
-  private labels: Record<FlavorId, THREE.Texture>;
+  private labels: Partial<Record<FlavorId, THREE.Texture>> = {};
+  private pantry = createPantry();
+  private reduced: boolean;
+  private hero: boolean;
+  private labelSize: number;
+  private aniso: number;
+  private warm = 0;
   private items: Item[] = [];
-  private flavor: FlavorId = "verde";
-  private shown: FlavorId = "verde";
+  private flavor: FlavorId;
+  private shown: FlavorId;
   private spin = 0;
   private spinTo = 0;
   private p = 0;
@@ -102,8 +112,11 @@ export class Stage {
   private last = 0;
   private mouse = { x: 0, y: 0, tx: 0, ty: 0 };
 
-  constructor(canvas: HTMLCanvasElement, private reduced: boolean) {
+  constructor(canvas: HTMLCanvasElement, { flavors, reduced, hero }: StageOptions) {
     const small = window.innerWidth < 800;
+    this.reduced = reduced;
+    this.hero = hero;
+    this.flavor = this.shown = flavors[0];
     this.renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, small ? 2 : 1.75));
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -112,28 +125,56 @@ export class Stage {
     this.scene.environment = createStudio(this.renderer);
     addLights(this.scene);
 
-    const aniso = Math.min(8, this.renderer.capabilities.getMaxAnisotropy());
-    this.labels = Object.fromEntries(FLAVORS.map((f) => [f.id, createLabel(f, small ? 2048 : 4096, aniso)])) as unknown as Record<FlavorId, THREE.Texture>;
-    this.can = createCan(this.labels.verde, createDropletNormals());
+    this.aniso = Math.min(8, this.renderer.capabilities.getMaxAnisotropy());
+    // Com onze rótulos na mesma página, cada um fica menor para caber na memória do celular.
+    this.labelSize = (small ? 2048 : 4096) / (hero ? 1 : 2);
+    this.can = createCan(this.labelOf(this.flavor), createDropletNormals());
     this.scene.add(this.can.group);
 
-    const pantry = createPantry();
-    const add = (set: Item["set"], spots: Spot[]) =>
-      spots.forEach((sp, i) => {
-        const obj = pantry[sp.kind]();
-        obj.visible = false;
-        this.scene.add(obj);
-        this.items.push({ ...sp, obj, set, phase: i * 1.7, weight: 0 });
-      });
-    add("hero", HERO);
-    for (const f of FLAVORS) add(f.id, FLAVOR_SPOTS[f.id]);
+    if (hero) {
+      this.add("hero", HERO);
+      for (const id of flavors) this.prepare(id);
+    } else {
+      this.p = this.pTo = 1;
+      this.prepare(this.flavor);
+      this.warmUp(flavors.slice(1));
+    }
 
     this.resize();
     // Compila tudo antes da entrada, para a primeira rolagem não engasgar.
     for (const it of this.items) it.obj.visible = true;
-    for (const f of FLAVORS) this.renderer.initTexture(this.labels[f.id]);
     this.renderer.render(this.scene, this.camera);
     if (!reduced && matchMedia("(pointer: fine)").matches) window.addEventListener("pointermove", this.onMove, { passive: true });
+  }
+
+  private add(set: Item["set"], spots: Spot[]) {
+    spots.forEach((sp, i) => {
+      const obj = this.pantry(sp.kind);
+      obj.visible = false;
+      this.scene.add(obj);
+      this.items.push({ ...sp, obj, set, phase: i * 1.7, weight: 0 });
+    });
+  }
+
+  private labelOf(id: FlavorId) {
+    return (this.labels[id] ??= createLabel(flavorById(id), this.labelSize, this.aniso));
+  }
+
+  /** Rótulo e ingredientes de um sabor, prontos na placa de vídeo. */
+  private prepare(id: FlavorId) {
+    this.renderer.initTexture(this.labelOf(id));
+    if (!this.items.some((it) => it.set === id)) this.add(id, ring(...MIX[id]));
+  }
+
+  /** Prepara um sabor por vez, com folga entre eles, para a página não travar. */
+  private warmUp(ids: FlavorId[]) {
+    const [id, ...rest] = ids;
+    if (!id) return;
+    this.warm = window.setTimeout(() => {
+      this.prepare(id);
+      this.renderer.compile(this.scene, this.camera);
+      this.warmUp(rest);
+    }, 260);
   }
 
   private onMove = (e: PointerEvent) => {
@@ -162,10 +203,25 @@ export class Stage {
   setFlavor(id: FlavorId) {
     if (id === this.flavor) return;
     this.flavor = id;
+    this.prepare(id);
     if (this.reduced) {
       this.shown = id;
-      this.can.setLabel(this.labels[id]);
-    } else this.spinTo += Math.PI * 2;
+      this.spin = this.spinTo = 0;
+      this.can.setLabel(this.labelOf(id));
+      if (!this.raf) this.draw(0);
+    } else this.spinTo = Math.ceil((this.spinTo + Math.PI) / TAU) * TAU;
+  }
+
+  /** Gira a lata pelo arraste, em radianos. */
+  drag(by: number) {
+    this.spinTo += by;
+    if (this.reduced) this.spin = this.spinTo;
+  }
+
+  /** Mostra o verso, ou volta para a frente. */
+  flip() {
+    this.spinTo = (Math.round(this.spinTo / Math.PI) + 1) * Math.PI;
+    if (this.reduced) this.spin = this.spinTo;
   }
 
   start() {
@@ -202,7 +258,7 @@ export class Stage {
     this.spin += (this.spinTo - this.spin) * (1 - Math.exp(-dt * 5));
     if (this.shown !== this.flavor && this.spinTo - this.spin < Math.PI) {
       this.shown = this.flavor;
-      this.can.setLabel(this.labels[this.flavor]);
+      this.can.setLabel(this.labelOf(this.flavor));
     }
 
     const { p, narrow, viewW } = this;
@@ -210,10 +266,10 @@ export class Stage {
     const entrance = this.reduced ? 1 : 1 - Math.pow(1 - clamp(this.intro / 1.1), 4);
 
     const heroScale = narrow ? Math.min(1.72, (viewW * 0.62) / 2) : 2;
-    const flavScale = narrow ? Math.min(1.12, (viewW * 0.46) / 2) : Math.min(1.78, viewW * 0.115);
+    const flavScale = narrow ? Math.min(this.hero ? 1.12 : 1.03, (viewW * 0.46) / 2) : Math.min(1.78, viewW * 0.115);
     const heroY = narrow ? -2.0 : -2.15;
     const flavX = narrow ? 0 : viewW * 0.19;
-    const flavY = narrow ? -0.35 : -0.1;
+    const flavY = narrow ? (this.hero ? -0.35 : 0.72) : this.hero ? -0.1 : 0.15;
 
     const g = this.can.group;
     const scale = mix(heroScale, flavScale, move);
@@ -244,7 +300,7 @@ export class Stage {
         by = it.y * (VIEW_H / 2) * (narrow ? 0.86 : 1) + p * (3 + it.z);
       } else {
         const order = (it.phase / 1.7) * 0.018;
-        target = it.set === this.shown && !(narrow && it.y < -3) ? smooth(p, 0.42 + order, 0.68 + order) : 0;
+        target = it.set === this.shown && !((narrow || !this.hero) && it.y < -3) ? smooth(p, 0.42 + order, 0.68 + order) : 0;
         it.weight += (target - it.weight) * (this.reduced ? 1 : 1 - Math.exp(-dt * (target > it.weight ? 5 : 11)));
         const spread = 0.55 + 0.45 * it.weight;
         k = flavScale / 1.62;
@@ -272,6 +328,7 @@ export class Stage {
 
   dispose() {
     this.pause();
+    clearTimeout(this.warm);
     window.removeEventListener("pointermove", this.onMove);
     this.renderer.dispose();
   }

@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Carrinho, CompraRapida, Entrada } from "./components/Compra";
 import { Header } from "./components/Header";
 import { Loja } from "./components/Loja";
@@ -14,6 +14,10 @@ export function App() {
   const [ready, setReady] = useState(false);
   const done = useCallback(() => setReady(true), []);
   const { tone, floating } = usePageState(flavorById(flavor).ink);
+  // Quem chega da página de sabores por um link como /#loja: a seção só existe depois que o React monta.
+  useEffect(() => {
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+  }, []);
   return (
     <CartProvider>
       <Entrada step={step} onDone={done} />

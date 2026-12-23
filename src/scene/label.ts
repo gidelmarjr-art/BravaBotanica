@@ -1,17 +1,9 @@
 import * as THREE from "three";
 import type { Flavor } from "../data";
-import { ART, type Tone } from "./art";
-
-const CREAM = "#fff6df";
+import { ART, CREAM, tonesOf } from "./art";
 
 export function drawArt(ctx: CanvasRenderingContext2D, flavor: Flavor, cx: number, cy: number, size: number) {
-  const tones: Record<Tone, string> = {
-    accent: flavor.accent,
-    cream: CREAM,
-    leaf: flavor.id === "verde" ? "#8fce5a" : "#5fae58",
-    leafDark: flavor.canDeep,
-    deep: flavor.canDeep,
-  };
+  const tones = tonesOf(flavor);
   ctx.save();
   ctx.translate(cx - size / 2, cy - size / 2);
   ctx.scale(size / 200, size / 200);
@@ -35,6 +27,7 @@ export function drawArt(ctx: CanvasRenderingContext2D, flavor: Flavor, cx: numbe
 export function createLabel(flavor: Flavor, width: number, anisotropy: number) {
   const W = 4096;
   const H = 2048;
+  const print = flavor.print ?? CREAM;
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = width / 2;
@@ -60,13 +53,13 @@ export function createLabel(flavor: Flavor, width: number, anisotropy: number) {
   ctx.font = sans(46, 500);
   const reps = Math.floor(W / ctx.measureText(ring).width);
   const slot = W / reps;
-  for (let i = 0; i < reps; i++) text(ring, i * slot, 262, sans(46), CREAM, "left");
+  for (let i = 0; i < reps; i++) text(ring, i * slot, 262, sans(46), print, "left");
 
   // Frente.
   const cx = W / 2;
-  text("Refrigerante botânico", cx, 440, sans(66, 500), CREAM);
-  text("Brava", cx, 800, serif(410), CREAM);
-  text("Botânic", cx, 990, serif(208), CREAM);
+  text("Refrigerante botânico", cx, 440, sans(66, 500), print);
+  text("Brava", cx, 800, serif(410), print);
+  text("Botânic", cx, 990, serif(208), print);
 
   const ey = 1370;
   ctx.fillStyle = flavor.canDeep;
@@ -79,15 +72,15 @@ export function createLabel(flavor: Flavor, width: number, anisotropy: number) {
   ctx.fill();
   drawArt(ctx, flavor, cx, ey, 520);
 
-  text(flavor.name, cx, 1790, serif(104), CREAM);
-  text("355 ml", cx - 640, 1790, sans(58, 600), CREAM);
-  text("zero corante", cx + 660, 1790, sans(58, 600), CREAM);
+  text(flavor.name, cx, 1790, serif(104), print);
+  text("355 ml", cx - 640, 1790, sans(58, 600), print);
+  text("zero corante", cx + 660, 1790, sans(58, 600), print);
 
   // Verso: composição e código de barras.
   const drawBack = (ox: number) => {
-    text("Só isto aqui dentro", ox, 560, serif(120), CREAM);
-    ["Água gaseificada", "Extrato natural", "Suco de limão", "Açúcar de cana"].forEach((t, i) => text(t, ox, 720 + i * 96, sans(66, 400), CREAM));
-    ctx.fillStyle = CREAM;
+    text("Só isto aqui dentro", ox, 560, serif(120), print);
+    ["Água gaseificada", "Extrato natural", "Suco de limão", "Açúcar de cana"].forEach((t, i) => text(t, ox, 720 + i * 96, sans(66, 400), print));
+    ctx.fillStyle = "#fffaf0";
     ctx.beginPath();
     ctx.roundRect(ox - 230, 1240, 460, 300, 16);
     ctx.fill();
@@ -100,7 +93,7 @@ export function createLabel(flavor: Flavor, width: number, anisotropy: number) {
       ctx.fillRect(x, 1275, w, 210);
       x += w + 5 + (k % 3) * 4;
     }
-    text("Beba bem gelada", ox, 1790, sans(66, 600), CREAM);
+    text("Beba bem gelada", ox, 1790, sans(66, 600), print);
   };
   drawBack(0);
   drawBack(W);

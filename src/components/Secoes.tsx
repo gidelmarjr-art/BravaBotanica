@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FAQ, FORMULA, LINKS, REVIEWS } from "../data";
+import { FAQ, FORMULA, LINKS, REVIEWS, flavorsUrl } from "../data";
 import { useReveal, useStickyTop } from "../lib/hooks";
 import { BrandSeal, FaqArt } from "./Art";
 
@@ -119,9 +119,9 @@ export function Duvidas() {
 }
 
 const COLUMNS: { title: string; links: [string, string][] }[] = [
-  { title: "Loja", links: [["Sabores", "#sabores"], ["Packs", "#loja"], ["Assinatura", "#loja"], ["Minha Conta", LINKS.account]] },
-  { title: "A Marca", links: [["O que vai na lata", "#formula"], ["Quem já abriu", "#avaliacoes"], ["Dúvidas", "#duvidas"]] },
-  { title: "Onde encontrar", links: [["Bares & Mercados", "#empresas"], ["Instagram", LINKS.instagram], ["TikTok", LINKS.tiktok]] },
+  { title: "Loja", links: [["Os 11 sabores", flavorsUrl()], ["Packs", "/#loja"], ["Assinatura", "/#loja"], ["Minha Conta", LINKS.account]] },
+  { title: "A Marca", links: [["O que vai na lata", "/#formula"], ["Quem já abriu", "/#avaliacoes"], ["Dúvidas", "/#duvidas"]] },
+  { title: "Onde encontrar", links: [["Bares & Mercados", "/#empresas"], ["Instagram", LINKS.instagram], ["TikTok", LINKS.tiktok]] },
 ];
 
 export function Rodape() {

@@ -45,7 +45,7 @@ export function Carrinho() {
         {lines.length === 0 ? (
           <div className="cart-empty">
             <p>Nenhuma lata por aqui ainda.</p>
-            <a className="btn btn-dark" href="#loja" onClick={() => setOpen(false)}>Ver os packs</a>
+            <a className="btn btn-dark" href="/#loja" onClick={() => setOpen(false)}>Ver os packs</a>
           </div>
         ) : (
           <>

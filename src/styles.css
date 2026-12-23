@@ -86,6 +86,9 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1; letter
 .flavors[data-in="true"] .seal[aria-pressed="true"] { opacity: 1; transform: none; }
 .flavors[data-in="true"] .seal:nth-child(2) { transition-delay: 0.05s; }
 .flavors[data-in="true"] .seal:nth-child(3) { transition-delay: 0.1s; }
+.flavors[data-in="true"] .seal:nth-child(4) { transition-delay: 0.15s; }
+.flavors[data-in="true"] .seal-mais { display: grid; place-items: center; aspect-ratio: 1; background: var(--ink); color: #0c2a1a; opacity: 1; font-size: 15px; font-weight: 600; line-height: 1.1; text-align: center; }
+.seal-mais b { display: block; font: 400 2em/1 var(--serif); }
 .seal:focus-visible { border-radius: 50%; }
 .seal[aria-pressed="true"] svg { animation: turn 26s linear infinite; }
 @keyframes turn { to { rotate: 360deg; } }
@@ -129,6 +132,59 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1; letter
 .card-buy strong { display: block; font-size: 23px; font-weight: 600; line-height: 1.1; }
 .card-buy small { font-size: 14px; color: #17652f; }
 .card-buy .btn { padding: 0 18px; }
+
+.mais-sabores { position: relative; display: grid; grid-template-columns: minmax(300px, 1fr) 2.1fr; align-items: center; gap: 32px; margin-top: clamp(40px, 6vh, 72px); padding: 34px clamp(22px, 2.6vw, 44px); background: var(--forest); color: #fff; overflow: hidden; }
+.mais-sabores h3 { font-size: clamp(30px, 2.8vw, 46px); }
+.mais-sabores p { margin: 12px 0 22px; max-width: 26em; }
+.mais-sabores img { width: 100%; height: auto; transition: transform 0.7s var(--out); }
+@media (hover: hover) { .mais-sabores:hover img { transform: translateY(-10px) scale(1.02); } .mais-sabores:hover .btn { background: #fff; } }
+
+/* Página de sabores */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.header[data-solid] { background: var(--white); }
+.header nav a[aria-current] { background-size: 100% 1px; }
+.explorar { position: relative; display: grid; grid-template-rows: 1fr auto auto; align-content: space-between; gap: 24px; min-height: max(100svh, 680px); padding: 92px var(--m) 24px; overflow: hidden; color: var(--ink); }
+.explorar-cor, .explorar-giro { position: absolute; inset: 0; }
+.explorar-giro { left: 46%; bottom: 120px; touch-action: pan-y; cursor: grab; }
+.explorar-giro:active { cursor: grabbing; }
+.explorar-texto, .explorar-compra, .explorar-selos { position: relative; }
+.explorar-texto { max-width: 50%; pointer-events: none; }
+.explorar h2 { font-size: clamp(56px, 8.4vw, 150px); line-height: 0.92; }
+.explorar .line > span { animation: rise 0.9s var(--out) both; }
+.explorar .line:nth-child(2) > span { animation-delay: 0.08s; }
+.explorar-ficha { margin-top: clamp(20px, 3.4vh, 40px); animation: up 0.8s var(--out) 0.15s backwards; }
+.explorar-ficha h3 { font-size: 30px; margin-bottom: 6px; }
+.explorar-ficha dl { display: flex; gap: clamp(20px, 2.4vw, 40px); margin-top: 20px; }
+.explorar-ficha dt { font-size: 15px; }
+.explorar-ficha dd { margin: 0; font-weight: 600; line-height: 1.3; }
+.explorar-compra { display: flex; align-items: center; gap: 18px; justify-self: start; }
+.explorar-compra strong { font-size: 23px; font-weight: 600; min-width: 4.6em; }
+.explorar-packs { display: flex; padding: 4px; border-radius: 99px; background: color-mix(in srgb, var(--ink) 16%, transparent); }
+.explorar-packs button { min-height: 42px; padding: 0 16px; border-radius: 99px; font-weight: 500; transition: background-color 0.2s, color 0.2s; }
+.explorar-packs button[aria-pressed="true"], .explorar-add { background: var(--ink); color: var(--panel); }
+.explorar-virar { padding: 10px 0; text-decoration: underline; text-underline-offset: 5px; }
+.explorar-selos { display: flex; justify-content: space-between; gap: 10px; }
+.explorar-selos button { flex: 0 1 clamp(60px, 6.4vw, 104px); border-radius: 50%; transform: scale(0.84); transition: transform 0.5s var(--out); animation: chega 0.7s var(--out) calc(var(--i) * 45ms + 0.2s) backwards; }
+.explorar-selos button[aria-pressed="true"] { transform: scale(1.06); }
+.explorar-selos button[aria-pressed="true"] svg { animation: turn 26s linear infinite; }
+.explorar-selos button:focus-visible { border-radius: 50%; }
+@keyframes chega { from { opacity: 0; transform: translateY(40px) scale(0.5) rotate(-40deg); } }
+@media (hover: hover) { .explorar-selos button:not([aria-pressed="true"]):hover { transform: scale(0.96) rotate(12deg); } }
+
+.prateleira { background: var(--white); padding: 104px var(--m) 120px; }
+.prateleira-topo { display: flex; justify-content: space-between; align-items: end; gap: 32px; }
+.prateleira-topo .mode { flex: none; }
+.prateleira h2 { font-size: clamp(42px, 5vw, 84px); max-width: 11em; }
+.familias { display: flex; flex-wrap: wrap; gap: 8px; margin: clamp(28px, 4vh, 48px) 0 28px; }
+.familias button { min-height: 46px; padding: 0 20px; border-radius: 99px; background: #ecefe6; font-weight: 500; transition: background-color 0.2s, color 0.2s; }
+.familias button[aria-pressed="true"] { background: var(--forest); color: #fff; }
+.familias small { margin-left: 4px; font-size: 14px; }
+.prateleira .cards { row-gap: 56px; }
+.prateleira .card { animation: up 0.8s var(--out) calc(min(var(--i), 7) * 60ms) backwards; }
+.card-ver { position: absolute; inset: 0; display: flex; align-items: end; padding: 14px; }
+.card-ver span { padding: 9px 16px; border-radius: 99px; background: #fff; color: var(--black); font-size: 15px; font-weight: 550; }
+@media (hover: hover) { .card-ver span { opacity: 0; transform: translateY(10px); transition: opacity 0.25s, transform 0.4s var(--out); } .card:hover .card-ver span, .card-ver:focus-visible span { opacity: 1; transform: none; } }
+.card-ver:focus-visible { outline-offset: -5px; box-shadow: none; }
 
 /* Fórmula */
 .formula { background: #000; color: #fff; display: flex; }
@@ -252,6 +308,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1; letter
 @media (max-width: 1100px) {
   .cards { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
   .specs { max-width: none; }
+  .mais-sabores { grid-template-columns: 1fr; }
 }
 @media (max-width: 820px) {
   .wide { display: none; }
@@ -270,6 +327,26 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1; letter
   .specs dl { justify-content: space-between; gap: 14px; }
   .specs dt { font-size: 14px; }
   .specs dd { font-size: 16px; line-height: 1.25; }
+  .explorar { grid-template-rows: auto 1fr auto auto; gap: 14px; padding: 76px var(--m) 16px; min-height: max(100svh, 700px); }
+  .explorar-giro { left: 0; top: 24%; bottom: 34%; }
+  .explorar-texto { display: contents; }
+  .explorar h2 { position: relative; font-size: min(12.6vw, 76px); }
+  .explorar-ficha { position: relative; align-self: end; margin: 0; }
+  .explorar-ficha h3 { font-size: 27px; margin-bottom: 2px; }
+  .explorar-ficha dl { gap: 18px; margin-top: 10px; }
+  .explorar-ficha dl > :last-child { display: none; }
+  .explorar-ficha dt { font-size: 14px; }
+  .explorar-ficha dd { font-size: 16px; line-height: 1.25; }
+  .explorar-compra { justify-self: stretch; gap: 10px; }
+  .explorar-compra strong { min-width: 0; margin-left: auto; font-size: 19px; }
+  .explorar-packs button { padding: 0 11px; font-size: 16px; white-space: nowrap; }
+  .explorar-add { padding: 0 16px; }
+  .explorar-virar { position: absolute; right: 0; bottom: calc(100% + 72px); }
+  .explorar-selos { justify-content: flex-start; margin: 0 calc(var(--m) * -1); padding: 6px var(--m); overflow-x: auto; scrollbar-width: none; }
+  .explorar-selos button { flex: 0 0 64px; }
+  .prateleira { padding: 72px var(--m) 88px; }
+  .prateleira-topo { flex-direction: column; align-items: start; }
+  .mais-sabores img { width: 190%; max-width: none; }
   .loja { padding-top: 88px; }
   .loja-head { display: flex; flex-direction: column-reverse; gap: 24px; }
   .formula { flex-direction: column; }
@@ -299,6 +376,17 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1; letter
 @media (max-width: 480px) {
   .cards { grid-template-columns: 1fr; }
   .card-media { height: auto; aspect-ratio: 1; }
+}
+@media (max-width: 820px) and (max-height: 760px) {
+  .explorar { min-height: max(100svh, 620px); }
+  .explorar-ficha dl { display: none; }
+  .explorar-virar { bottom: calc(100% + 14px); }
+}
+@media (max-width: 380px) {
+  .explorar-packs button { padding: 0 8px; font-size: 15px; }
+  .explorar-compra { gap: 6px; }
+  .explorar-compra strong { font-size: 17px; }
+  .explorar-add { padding: 0 13px; font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

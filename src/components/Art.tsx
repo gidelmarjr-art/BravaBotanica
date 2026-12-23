@@ -1,16 +1,10 @@
 import { useId } from "react";
 import type { FaqIcon, Flavor } from "../data";
-import { ART, type Tone } from "../scene/art";
+import { ART, tonesOf } from "../scene/art";
 
 export function FlavorSeal({ flavor }: { flavor: Flavor }) {
   const id = useId();
-  const tones: Record<Tone, string> = {
-    accent: flavor.accent,
-    cream: "#fff6df",
-    leaf: flavor.id === "verde" ? "#8fce5a" : "#5fae58",
-    leafDark: flavor.canDeep,
-    deep: flavor.canDeep,
-  };
+  const tones = tonesOf(flavor);
   return (
     <svg viewBox="0 0 200 200" aria-hidden="true">
       <defs>

@@ -4,7 +4,7 @@ import "@fontsource-variable/outfit";
 import * as THREE from "three";
 import { FLAVORS, type FlavorId } from "./data";
 import { addLights, createCan, createStudio } from "./scene/can";
-import { createPantry, type Kind } from "./scene/ingredients";
+import { MIX, createPantry, type Kind } from "./scene/ingredients";
 import { createDropletNormals, createLabel } from "./scene/label";
 
 type Shot = { w: number; h: number; bg: string | null; build(scene: THREE.Scene): void };
@@ -20,10 +20,11 @@ const init = (async () => {
   await Promise.all([document.fonts.load("40px Gloock", "Bâç"), document.fonts.load('500 40px "Outfit Variable"', "ã")]);
   const env = createStudio(renderer);
   const normals = createDropletNormals();
-  const labels = Object.fromEntries(FLAVORS.map((f) => [f.id, createLabel(f, 4096, 16)])) as unknown as Record<FlavorId, THREE.Texture>;
+  const labels: Partial<Record<FlavorId, THREE.Texture>> = {};
+  const labelOf = (id: FlavorId) => (labels[id] ??= createLabel(FLAVORS.find((f) => f.id === id)!, 4096, 16));
   const pantry = createPantry();
   const can = (id: FlavorId, x: number, y: number, z: number, rot: [number, number, number], s = 1) => {
-    const g = createCan(labels[id], normals).group;
+    const g = createCan(labelOf(id), normals).group;
     g.position.set(x, y, z);
     g.rotation.set(...rot);
     g.scale.setScalar(s);
@@ -31,7 +32,7 @@ const init = (async () => {
     return g;
   };
   const thing = (k: Kind, x: number, y: number, z: number, s: number, rot: [number, number, number]) => {
-    const o = pantry[k]();
+    const o = pantry(k);
     o.position.set(x, y, z);
     o.scale.setScalar(s);
     o.rotation.set(...rot);
@@ -61,7 +62,7 @@ const init = (async () => {
         s.add(can(f.id, 0, 0, 0, [0, -0.06, 0]));
       },
     };
-    const [a, b]: [Kind, Kind] = f.id === "verde" ? ["limao", "hortela"] : f.id === "ambar" ? ["gengibre", "limao"] : ["hibisco", "hortela"];
+    const [a, b] = MIX[f.id];
     shots[`hover-${f.id}`] = {
       w: 880, h: 1100, bg: f.panel,
       build: (s) => {
@@ -88,6 +89,10 @@ const init = (async () => {
       s.add(thing("limao", -1.6, 2.1, -1, 0.6, [0.4, 0.5, 0]), thing("hibisco", 1.6, 2.0, -1, 0.6, [-0.2, -0.3, 0.4]), thing("gengibre", 0, -2.45, 1.4, 0.5, [0.3, 0.2, 0.3]));
     },
   };
+  shots.novos = {
+    w: 2000, h: 760, bg: null,
+    build: (s) => FLAVORS.slice(3).forEach((f, i) => s.add(can(f.id, (i - 3.5) * 2.28, i % 2 ? -0.2 : 0.2, 0, [0.04, -0.06, (i % 2 ? -1 : 1) * 0.09]))),
+  };
   shots["lata-rodape"] = { w: 900, h: 1200, bg: null, build: (s) => s.add(can("verde", 0, 0, 0, [0.16, 0.18, -0.3], 1.06)) };
 
   return (name: string) => {
@@ -101,6 +106,8 @@ const init = (async () => {
     if (name === "box") {
       cam.position.set(0, 12.5, 19);
       cam.lookAt(0, -0.7, -2.7);
+    } else if (name === "novos") {
+      cam.position.set(0, 0, 17.4);
     } else if (name.startsWith("pack")) {
       cam.position.set(0, 1.0, 13);
       cam.lookAt(0, 0.05, 0);

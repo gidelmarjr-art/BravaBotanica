@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { FLAVORS, flavorById, type FlavorId } from "../data";
+import { CLASSICS, FLAVORS, flavorById, flavorsUrl, type FlavorId } from "../data";
 import { prefersReduced } from "../lib/hooks";
 import type { Stage } from "../scene/stage";
 import { FlavorSeal } from "./Art";
@@ -64,7 +64,7 @@ export function Palco({ flavor, onFlavor, onProgress, ready }: Props) {
         // Deixa o contador pintar antes do trabalho pesado de texturas.
         await new Promise((r) => setTimeout(r, 40));
         if (dead) return;
-        const s = new Stage(canvas.current!, prefersReduced());
+        const s = new Stage(canvas.current!, { flavors: CLASSICS.map((x) => x.id), reduced: prefersReduced(), hero: true });
         stage.current = s;
         read();
         io = new IntersectionObserver(([e]) => (e.isIntersecting ? s.play() : s.pause()));
@@ -133,11 +133,14 @@ export function Palco({ flavor, onFlavor, onProgress, ready }: Props) {
               ))}
             </h2>
             <div className="seals" role="group" aria-label="Escolha o sabor">
-              {FLAVORS.map((x) => (
+              {CLASSICS.map((x) => (
                 <button key={x.id} type="button" className="seal" aria-pressed={x.id === flavor} aria-label={x.name} onClick={(e) => pick(x.id, e)}>
                   <FlavorSeal flavor={x} />
                 </button>
               ))}
+              <a className="seal seal-mais" href={flavorsUrl(flavor)} aria-label={`Ver a página com os ${FLAVORS.length} sabores`}>
+                <span><b>+{FLAVORS.length - CLASSICS.length}</b>sabores</span>
+              </a>
             </div>
           </div>
           <div className="specs" key={`s-${flavor}`} aria-live="polite">
