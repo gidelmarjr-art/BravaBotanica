@@ -14,32 +14,32 @@ A Brava Botânic é uma marca de refrigerante feito com extrato natural, sem cor
 
 A lata é a protagonista: ela aparece na abertura, atravessa a tela conforme a pessoa rola e muda de rótulo a cada sabor.
 
-| Sabor | Ingredientes | Como é |
-| --- | --- | --- |
-| **Verde Botânico** | Limão siciliano e hortelã | Cítrico, seco e refrescante |
-| **Âmbar Gengibre** | Gengibre fresco e casca de limão | Picante, quente e comprido |
-| **Roxo Hibisco** | Flor de hibisco e limão | Floral, ácido e vivo |
-| **Laranja Tangerina** | Tangerina e alecrim | Cítrico, solar e perfumado |
-| **Amarelo Maracujá** | Maracujá e manjericão | Ácido, cheiroso e tropical |
-| **Rosa Melancia** | Melancia e hortelã | Leve, fresco e suculento |
-| **Rubro Pitanga** | Pitanga e pimenta-rosa | Frutado, com ardor no fim |
-| **Preto Jabuticaba** | Jabuticaba e canela | Encorpado, escuro e quente |
-| **Oliva Mate** | Erva-mate e limão siciliano | Herbal, tostado e seco |
-| **Azul Cunhã** | Flor de cunhã e capim-limão | Floral, limpo e delicado |
-| **Branco Coco** | Coco e limão-taiti | Macio, leve e cítrico |
+| Sabor                 | Ingredientes                     | Como é                      |
+| --------------------- | -------------------------------- | --------------------------- |
+| **Verde Botânico**    | Limão siciliano e hortelã        | Cítrico, seco e refrescante |
+| **Âmbar Gengibre**    | Gengibre fresco e casca de limão | Picante, quente e comprido  |
+| **Roxo Hibisco**      | Flor de hibisco e limão          | Floral, ácido e vivo        |
+| **Laranja Tangerina** | Tangerina e alecrim              | Cítrico, solar e perfumado  |
+| **Amarelo Maracujá**  | Maracujá e manjericão            | Ácido, cheiroso e tropical  |
+| **Rosa Melancia**     | Melancia e hortelã               | Leve, fresco e suculento    |
+| **Rubro Pitanga**     | Pitanga e pimenta-rosa           | Frutado, com ardor no fim   |
+| **Preto Jabuticaba**  | Jabuticaba e canela              | Encorpado, escuro e quente  |
+| **Oliva Mate**        | Erva-mate e limão siciliano      | Herbal, tostado e seco      |
+| **Azul Cunhã**        | Flor de cunhã e capim-limão      | Floral, limpo e delicado    |
+| **Branco Coco**       | Coco e limão-taiti               | Macio, leve e cítrico       |
 
 A página inicial mostra os três primeiros. Os onze ficam na página de sabores, em `/sabores/`.
 
 ## O que dá para fazer
 
-| Recurso | Na prática |
-| --- | --- |
-| **Conhecer os sabores** | Trocar o sabor muda o rótulo da lata, os ingredientes em volta, a cor da tela e as informações. |
-| **Escolher como comprar** | Packs de 6 ou 12 latas, ou uma caixa com os três primeiros sabores. A compra pode ser única ou por assinatura mensal, com 15% de desconto. |
-| **Explorar os 11 sabores** | Uma página só para eles: girar cada lata em 3D, filtrar por tipo e ver com que comida combina. |
-| **Comprar pelo atalho** | Em parte da página, um cartão acompanha a rolagem com o sabor escolhido. |
-| **Usar o carrinho** | Mudar quantidades e ver o total. Os itens continuam lá depois de fechar o navegador. |
-| **Saber mais** | Ver a composição, ler avaliações e tirar dúvidas sobre entrega, conservação e assinatura. |
+| Recurso                    | Na prática                                                                                                                                 |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Conhecer os sabores**    | Trocar o sabor muda o rótulo da lata, os ingredientes em volta, a cor da tela e as informações.                                            |
+| **Escolher como comprar**  | Packs de 6 ou 12 latas, ou uma caixa com os três primeiros sabores. A compra pode ser única ou por assinatura mensal, com 15% de desconto. |
+| **Explorar os 11 sabores** | Uma página só para eles: girar cada lata em 3D, filtrar por tipo e ver com que comida combina.                                             |
+| **Comprar pelo atalho**    | Em parte da página, um cartão acompanha a rolagem com o sabor escolhido.                                                                   |
+| **Usar o carrinho**        | Mudar quantidades e ver o total. Os itens continuam lá depois de fechar o navegador.                                                       |
+| **Saber mais**             | Ver a composição, ler avaliações e tirar dúvidas sobre entrega, conservação e assinatura.                                                  |
 
 O site se adapta a celular, tablet e computador e reduz as animações para quem ativou essa preferência no aparelho. Se o 3D não puder ser exibido, uma imagem da lata aparece no lugar.
 
@@ -63,35 +63,14 @@ O site se adapta a celular, tablet e computador e reduz as animações para quem
 
 ## Tecnologias
 
-| Tecnologia | Papel no projeto |
-| --- | --- |
-| [React 19](https://react.dev) | Interface do site, dividida em componentes |
+| Tecnologia                                   | Papel no projeto                                                |
+| -------------------------------------------- | --------------------------------------------------------------- |
+| [React 19](https://react.dev)                | Interface do site, dividida em componentes                      |
 | [TypeScript](https://www.typescriptlang.org) | Verificação de tipos, que aponta erros antes de o site ir ao ar |
-| [Vite](https://vite.dev) | Servidor de desenvolvimento e geração da versão final |
-| [Three.js](https://threejs.org) | Lata, ingredientes, gelo e gotas em 3D |
-| CSS puro | Visual, adaptação às telas e transições |
-| [Fontsource](https://fontsource.org) | Fontes Gloock e Outfit servidas junto com o site |
-
-## Como rodar
-
-Você precisa do [Git](https://git-scm.com) e do [Node.js](https://nodejs.org) 22.12 ou mais recente (a versão 20 também serve, a partir da 20.19).
-
-```bash
-git clone https://github.com/gidelmarjr-art/Brava-Bot-nica.git
-cd Brava-Bot-nica
-npm install
-npm run dev
-```
-
-Depois, abra <http://localhost:5173> no navegador. Não é preciso configurar chaves, banco de dados ou variáveis de ambiente.
-
-| Comando | O que faz |
-| --- | --- |
-| `npm run dev` | Abre o site em modo de desenvolvimento |
-| `npm run build` | Verifica os tipos e gera a versão final na pasta `dist` |
-| `npm run preview` | Abre a versão final, depois do `build` |
-
-**Apareceu "Found another Vite dev process"?** O site já está aberto em outro terminal. Use o endereço que aparece na mensagem, ou encerre o outro com `Ctrl + C`.
+| [Vite](https://vite.dev)                     | Servidor de desenvolvimento e geração da versão final           |
+| [Three.js](https://threejs.org)              | Lata, ingredientes, gelo e gotas em 3D                          |
+| CSS puro                                     | Visual, adaptação às telas e transições                         |
+| [Fontsource](https://fontsource.org)         | Fontes Gloock e Outfit servidas junto com o site                |
 
 ## Como funciona por dentro
 
@@ -110,30 +89,3 @@ public/img/     Imagens usadas na página
 docs/           Imagens deste documento
 render.html     Página de apoio do gerador de imagens
 ```
-
-**Principais decisões**
-
-- **3D feito em código.** A lata, os ingredientes e os rótulos são criados pelo próprio projeto, sem baixar modelos prontos. Para mudar a cor ou o nome no rótulo, basta editar os dados do sabor.
-- **Uma lata, vários usos.** As imagens dos produtos saem da mesma lata do site, com o apoio de `render.html`. Assim, a loja e a abertura mostram a mesma embalagem.
-- **3D carregado à parte.** O código da cena é baixado separado do restante da página e para de ser desenhado quando sai da tela. O contador da abertura acompanha esse carregamento.
-- **Sem servidor próprio.** O carrinho fica salvo no navegador da pessoa (`localStorage`).
-
-## Como editar o conteúdo
-
-Sabores, preços, desconto da assinatura, avaliações, dúvidas e links ficam em [`src/data.ts`](src/data.ts). Os valores estão em centavos: `8990` significa R$ 89,90. Os trechos marcados com `AMOSTRA` são exemplos que precisam de confirmação.
-
-Ao mudar o rótulo ou a cor de uma lata, gere de novo as imagens de produto, porque as da loja são arquivos prontos. Com o site rodando, abra `/render.html` e use `await shot("pack-verde")` no console do navegador: o resultado é um PNG em texto (data URL), que deve ser convertido para WebP e salvo em `public/img/`. Os nomes são `pack-` ou `hover-` seguidos do `id` do sabor em `data.ts`, como `verde` ou `pitanga`.
-
-## Antes de publicar
-
-- [ ] Trocar açúcar e calorias pelos valores do laudo nutricional
-- [ ] Trocar as avaliações por depoimentos reais e autorizados
-- [ ] Confirmar preços, prazos de entrega e condições da assinatura
-- [ ] Ligar o botão "Finalizar pedido" a um serviço de pagamento
-- [ ] Criar a área "Minha Conta" e um contato para bares e mercados
-- [ ] Colocar os endereços do Instagram e do TikTok
-- [ ] Criar testes automatizados
-
-## Autoria
-
-Desenvolvido por [gidelmarjr-art](https://github.com/gidelmarjr-art).
